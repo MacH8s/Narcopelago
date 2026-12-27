@@ -31,7 +31,7 @@
                         "Cocaine Recipe Checks": {"randomize_level_unlocks" : {"has_any": [["Mixing Station Mk2 Unlock",  "Mixing Station Unlock"]],
                                                                "has_all" : ["Cauldron Unlock", "Gasoline Unlock", "Warehouse Access"]},
                                   "randomize_suppliers" : {"has": "Salvador Moreno Unlocked"},
-                                  "randomize_customers&!randomize_suppliers" : {"has_any" : [["Mac Cooper Unlocked", "Javier Pérez Unlocked"]]}}}
+                                  "randomize_customers&!randomize_suppliers" : {"has_any" : [["Mac Cooper Unlocked", "Javier Pérez Unlocked", "Kelly Reynolds Unlocked"]]}}}
     },
     "Suburbia": {
         "connections": {"Uptown": {"randomize_cartel_influence&!randomize_customers" : {"has_all_counts": {"Cartel Influence, Suburbia": 7}},
@@ -98,7 +98,7 @@
     },
     "On the Grind|1": {
         "connections": {
-            "Moving Up": true,
+            "Moving Up": {"randomize_level_unlocks": {"has": "Westville Region Unlock"}},
             "On the Grind|2": true
         }
     },
@@ -236,7 +236,17 @@
     },
     "Finishing the Job": {
         "connections": {
-            
+            "Finishing the Job|2": {"randomize_cartel_influence": {"has_all_counts": {"Cartel Influence, Suburbia": 7}},
+                                    "randomize_level_unlocks": {"has_all": ["Cauldron Unlock", "Gasoline Unlock"]},
+                                    "randomize_customers&randomize_suppliers": {"has_all": ["Billy Kramer Unlocked", "Sam Thompson Unlocked", "Salvador Moreno Unlocked"]},
+                                    "randomize_customers&!randomize_suppliers": {"has_all": ["Billy Kramer Unlocked", "Sam Thompson Unlocked"],
+                                                                                 "has_any": [["Mac Cooper Unlocked", "Javier Pérez Unlocked", "Kelly Reynolds Unlocked"]],
+                                                                                 "can_reach": "Docks"},
+                                    "!randomize_customers&randomize_suppliers": {"has": "Salvador Moreno Unlocked"},
+                                    "!randomize_customers": {"can_reach": "Docks"}}
         }
+    },
+    "Finishing the Job|2": {
+        "connections": {}
     }
 }

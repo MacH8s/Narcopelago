@@ -128,6 +128,7 @@ def build_requirement_check(world: Schedule1World, method_name: str, value: Any,
         # - A single dict: {item_name: count, ...} where all counts are the same
         # - A list of dicts: [{item_name: count, ...}, ...] for multiple tiers
         # For a list, we build checks for each dict and require all to pass
+        # These count different customers, so a second copy of the same item must not count.
         if isinstance(value, list):
             # List of dicts - build a check for each dict
             checks = []
@@ -136,13 +137,13 @@ def build_requirement_check(world: Schedule1World, method_name: str, value: Any,
                 count = list(tier_dict.values())[0]  # All values in a tier should be the same
                 checks.append((keys, count))
             return lambda state, c=checks: all(
-                state.has_from_list(keys, world.player, count) for keys, count in c
+                state.has_from_list_unique(keys, world.player, count) for keys, count in c
             )
         else:
             # Single dict
             keys = list(value.keys())
             count = list(value.values())[0]  # All values should be the same count
-            return lambda state, k=keys, c=count: state.has_from_list(k, world.player, c)
+            return lambda state, k=keys, c=count: state.has_from_list_unique(k, world.player, c)
     
     # An unrecognised method is a typo in the JSON data. Returning an always-true check here
     # would silently drop the requirement from logic, so fail loudly instead.
@@ -292,6 +293,9 @@ def set_completion_condition(world: Schedule1World, victoryData) -> None:
         # victory.json lists customers and suppliers as independent goal requirements rather than
         # as alternate unlock routes, so every group is AND'd here.
         rules.append(build_rule_from_requirements(world, victoryData.requirements, combine_people_unlocks=False))
+        # The goal is finishing the last mission, so it must actually be reachable. The item list
+        # alone cannot cover every region the mission chain passes through.
+        rules.append(lambda state: state.can_reach_region("Finishing the Job|2", world.player))
 
     if requires_fragments:
         fragments_required = int(world.options.number_of_bomb_fragments_required)

@@ -162,7 +162,7 @@ def create_all_items(world: Schedule1World, data) -> None:
 
     if world.options.randomize_customers:
         itempool += [world.create_item(item.name) for item in data.items.values() 
-                     if "Customer" in item.tags and "Default" not in item.tags]
+                     if "Customer" in item.tags and "default" not in item.tags]
         
     if world.options.randomize_suppliers:
         itempool += [world.create_item(item.name) for item in data.items.values() 

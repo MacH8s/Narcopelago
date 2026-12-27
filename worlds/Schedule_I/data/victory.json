@@ -77,10 +77,11 @@
                                                 "Walter Cussler Unlocked": 10}],
                                 "has_any" : [["Chloe Bowers Unlocked", "Ludwig Meyer Unlocked", "Beth Penn Unlocked"],
                                                 ["Meg Cooley Unlocked", "Jerry Montero Unlocked"],
-                                                ["Mac Cooper Unlocked", "Javier Pérez Unlocked"]],
+                                                ["Mac Cooper Unlocked", "Javier Pérez Unlocked", "Kelly Reynolds Unlocked"]],
                                 "has_all" : ["Billy Kramer Unlocked", "Sam Thompson Unlocked"]},
-    "randomize_level_unlocks" : {"has_any" : [["Mixing Station Mk2 Unlock",  "Mixing Station Unlock"]],
-                                 "has_all" : [
+    "randomize_level_unlocks" : {"has_all" : [
+                                    "Westville Region Unlock",
+                                    "Mixing Station Unlock",
                                     "Cauldron Unlock", 
                                     "Gasoline Unlock", 
                                     "Warehouse Access"]},
